@@ -1,0 +1,9 @@
+# Build, packaging & local backup caches (not committed to repo)
+dist/
+tools/
+yedek/
+*.msix
+*.appx
+*.ico
+*.cer
+*.pfx

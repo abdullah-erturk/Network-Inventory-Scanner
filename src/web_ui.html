@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='28' height='28' rx='8' fill='url(%23g)'/%3E%3Ccircle cx='14' cy='14' r='9' fill='none' stroke='%23fff' stroke-opacity='.88' stroke-width='1.6'/%3E%3Cpath d='M16.5 9.67A5 5 0 1 1 9 14' fill='none' stroke='%23fff' stroke-opacity='.88' stroke-width='1.6' stroke-linecap='round'/%3E%3Cline x1='14' y1='14' x2='20.4' y2='7.6' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='14' cy='14' r='1.8' fill='%23fff'/%3E%3Ccircle cx='20.6' cy='7.8' r='1.4' fill='%23fff'/%3E%3C/svg%3E">
+<title>NetScan Web UI</title>
+<style>
+:root{--bg1:#1a1c3a;--bg2:#0b0d16;--card:rgba(16,18,30,.84);--card-solid:#141724;--field:#12141d;--line:rgba(255,255,255,.12);--grid-line:#282d42;--grid-alt:rgba(255,255,255,.025);--grid-head:#1c2030;--text:#eceff7;--dim:#929aae;--acc:#6366f1;--acc-hi:#818cf8;--acc2:#38bdf8;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--btn:#222635;--btn-hot:#2c3143}
+html[data-theme="light"]{--bg1:#e8eafc;--bg2:#f6f7fb;--card:rgba(255,255,255,.88);--card-solid:#ffffff;--field:#ffffff;--line:#d6dbe8;--grid-line:#dce0ec;--grid-alt:#f6f8fd;--grid-head:#eceff9;--text:#181b26;--dim:#626a7e;--acc:#4f46e5;--acc-hi:#6366f1;--acc2:#0284c7;--ok:#15803d;--warn:#b45309;--bad:#dc2626;--btn:#ffffff;--btn-hot:#eef0fb}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:20px 20px 36px;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:linear-gradient(155deg,var(--bg1),var(--bg2));color:var(--text)}
+.wrap{max-width:1380px;margin:0 auto}
+.hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;flex-shrink:0;box-shadow:0 6px 18px rgba(99,102,241,.28)}
+.brand h1{margin:0;font-size:21px;font-weight:600}.brand h1 span{color:var(--acc2);font-weight:500}.brand .sub{font-size:13px;color:var(--dim);margin-top:2px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;position:relative}
+.ctrl-btn,.ctrl-sel{height:36px;padding:0 13px;border-radius:9px;border:1px solid var(--line);background:var(--btn);color:var(--text);font:600 13px "Segoe UI",system-ui,sans-serif;cursor:pointer;transition:background .15s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ctrl-btn:hover,.ctrl-sel:hover{background:var(--btn-hot)}.ctrl-btn:disabled{opacity:.45;cursor:not-allowed}
+.ctrl-btn.primary{background:linear-gradient(90deg,var(--acc),var(--acc2));border-color:var(--acc-hi);color:#fff}
+.ctrl-btn.danger{background:#dc2626;border-color:var(--bad);color:#fff}
+.icon-btn{width:36px;padding:0}.icon-btn svg{width:17px;height:17px}
+.ctrl-sel option{background:var(--card-solid);color:var(--text)}
+.dd-wrap{position:relative;display:inline-block}
+.dd-menu{position:absolute;top:40px;right:0;min-width:210px;background:var(--card-solid);border:1px solid var(--line);border-radius:10px;padding:5px;box-shadow:0 12px 28px rgba(0,0,0,.38);z-index:80;display:none}
+.dd-menu.open{display:block}
+.dd-item{width:100%;text-align:left;background:transparent;border:none;color:var(--text);padding:8px 11px;border-radius:7px;font:500 13px "Segoe UI",system-ui,sans-serif;cursor:pointer;display:block}
+.dd-item:hover{background:rgba(99,102,241,.18)}
+.dd-sep{height:1px;background:var(--line);margin:4px 6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;backdrop-filter:blur(10px)}
+.grid2 .card{margin-bottom:0}
+.ctitle{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;margin-bottom:12px}
+.ctitle::before{content:"";width:4px;height:16px;border-radius:4px;background:linear-gradient(180deg,var(--acc2),var(--acc))}
+.lbl{display:block;font-size:12px;color:var(--dim);margin-bottom:5px;margin-top:10px}.lbl:first-of-type{margin-top:0}
+.row-in{display:flex;gap:8px;align-items:center}
+.inp{width:100%;height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--field);color:var(--text);font:400 13.5px "Segoe UI",system-ui,sans-serif;outline:none}
+.inp:focus{border-color:var(--acc)}
+.hint{font-size:12px;color:var(--dim);margin-top:6px;min-height:16px}
+.seg{display:flex;background:var(--field);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{flex:1;border:none;background:transparent;color:var(--dim);padding:6px 10px;border-radius:999px;font:600 12.5px "Segoe UI",system-ui,sans-serif;cursor:pointer}
+.seg button.active{background:linear-gradient(90deg,var(--acc),var(--acc-hi));color:#fff}
+.tg-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.tg{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;user-select:none}
+.tg input{appearance:none;width:36px;height:20px;border-radius:999px;background:var(--field);border:1px solid var(--line);position:relative;cursor:pointer;flex-shrink:0;transition:background .15s}
+.tg input::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--dim);transition:transform .15s,background .15s}
+.tg input:checked{background:linear-gradient(90deg,var(--acc),var(--acc-hi));border-color:var(--acc-hi)}
+.tg input:checked::after{transform:translateX(16px);background:#fff}
+.stat-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.stat-txt{font-weight:600;font-size:14px}.stat-time{font-size:12.5px;color:var(--dim);font-family:Consolas,monospace}
+.gbar{height:10px;border-radius:999px;background:var(--field);overflow:hidden;border:1px solid var(--line)}
+.gfill{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .18s}
+.gfill.err{background:linear-gradient(90deg,var(--bad),#fb923c)}
+.stat-det{font-size:12.5px;color:var(--dim);margin-top:7px;min-height:17px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 15px}.kpi .k{font-size:12px;color:var(--dim)}.kpi .v{font-size:23px;font-weight:700;margin-top:3px}
+.kpi.high .v{color:var(--bad)}.kpi.med .v{color:var(--warn)}.kpi.low .v{color:var(--ok)}.kpi.new .v{color:var(--acc2)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:12px;margin-bottom:14px}
+.ch-card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 16px}.ch-title{font-size:13px;font-weight:600;margin-bottom:10px}
+.donut-wrap{display:flex;align-items:center;gap:18px}.leg{display:flex;flex-direction:column;gap:6px;font-size:12.5px}.leg-it{display:flex;align-items:center;gap:8px}.dot{width:10px;height:10px;border-radius:50%}
+.hb-list{display:flex;flex-direction:column;gap:7px}.hb-row{display:flex;align-items:center;gap:8px;font-size:12px}.hb-nm{width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dim)}.hb-tr{flex:1;height:8px;background:var(--grid-line);border-radius:999px;overflow:hidden}.hb-fl{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--acc),var(--acc2))}.hb-v{width:28px;text-align:right;font-weight:600}
+.alert-box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:12px;padding:11px 15px;margin-bottom:12px;font-size:13px;display:none}
+.alert-box.warn{border-left-color:var(--warn)}.alert-box.show{display:block}.alert-box b{display:block;margin-bottom:3px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.tb-left{display:flex;flex-wrap:wrap;align-items:center;gap:10px;flex:1}
+.search{flex:1;min-width:210px;max-width:340px;height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--field);color:var(--text);font-size:13px;outline:none}
+.search:focus{border-color:var(--acc)}
+.pills{display:inline-flex;flex-wrap:wrap;background:var(--field);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.pill{border:none;background:transparent;color:var(--dim);padding:5px 12px;border-radius:999px;font:600 12px "Segoe UI",system-ui,sans-serif;cursor:pointer}
+.pill.active{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff}
+.cnt{font-size:12.5px;color:var(--dim);white-space:nowrap}
+.tbl-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--grid-line)}
+table{width:100%;border-collapse:collapse;background:var(--field);font-size:13px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--grid-line);vertical-align:middle}
+th{background:var(--grid-head);color:var(--dim);font-weight:600;white-space:nowrap;cursor:pointer;user-select:none}th:hover{color:var(--text)}
+tbody tr:nth-child(even){background:var(--grid-alt)}tbody tr:hover{background:rgba(99,102,241,.11);cursor:pointer}
+.mono{font-family:Consolas,"Cascadia Mono",monospace;font-size:12.2px}
+.r-High{color:var(--bad);font-weight:700}.r-Medium{color:var(--warn);font-weight:700}.r-Low{color:var(--ok);font-weight:600}
+.tag-new{color:var(--acc2);font-weight:700}.tag-unk{color:var(--bad);font-weight:700}.tag-trust{color:var(--ok);font-weight:700}
+.tls-ok{color:var(--ok);font-size:12px}.tls-warn{color:var(--warn);font-weight:600;font-size:12px}.tls-bad{color:var(--bad);font-weight:700;font-size:12px}
+.toner-list{display:flex;flex-direction:column;gap:4px;min-width:160px}.t-row{display:flex;align-items:center;gap:6px;font-size:11.5px}.t-nm{width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dim)}.t-bar{flex:1;height:7px;background:var(--grid-line);border-radius:999px;overflow:hidden}.t-fill{display:block;height:100%;border-radius:999px}.t-black{background:#94a3b8}html[data-theme="light"] .t-black{background:#334155}.t-cyan{background:#06b6d4}.t-magenta{background:#ec4899}.t-yellow{background:#eab308}.t-other{background:var(--acc)}.t-ok{background:var(--ok)}.t-val{width:34px;text-align:right;font-weight:600}.t-low .t-val{color:var(--bad)}.t-low .t-bar{outline:1px solid var(--bad)}.t-pg{font-size:11px;color:var(--acc2)}
+.empty{padding:28px;text-align:center;color:var(--dim);font-size:13.5px}
+.mini-btn{border:1px solid var(--line);background:var(--btn);color:var(--text);border-radius:6px;padding:3px 7px;font:600 11.5px "Segoe UI",sans-serif;cursor:pointer}
+.mini-btn:hover{background:var(--btn-hot);border-color:var(--acc-hi)}
+.mini-btn.danger{color:var(--bad)}.mini-btn.danger:hover{border-color:var(--bad)}
+.act-cell{display:flex;gap:5px;white-space:nowrap}
+tr.inv-sel{background:rgba(99,102,241,.22)!important}
+.modal-bg{position:fixed;inset:0;background:rgba(6,8,14,.68);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px;z-index:200}
+.modal-bg.open{display:flex}
+.modal{width:100%;max-width:680px;max-height:88vh;overflow:auto;background:var(--card-solid);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:0 20px 55px rgba(0,0,0,.5)}
+.modal.wide{max-width:840px}
+.m-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.m-hdr h2{margin:0;font-size:18px}.m-sub{font-size:12.5px;color:var(--dim);margin-top:2px}
+.m-ftr{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
+.kv-grid{display:grid;grid-template-columns:155px 1fr;gap:7px 12px;font-size:13px;margin-bottom:12px}
+.kv-k{color:var(--dim)}.kv-v{font-weight:600;word-break:break-word}
+.term{width:100%;min-height:220px;max-height:340px;overflow:auto;background:var(--field);border:1px solid var(--line);border-radius:9px;padding:11px 12px;font:12.5px/1.45 Consolas,monospace;color:var(--text);white-space:pre-wrap;margin-top:10px}
+.act-grid{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--card-solid);border:1px solid var(--acc);color:var(--text);padding:10px 16px;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.4);font-size:13px;z-index:300;display:none}
+.toast.show{display:block}
+.ftr{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px;font-size:12px;color:var(--dim)}.ftr a{color:var(--acc2);text-decoration:none}.ftr-right{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.bmc{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:9px;background:#FFDD00;color:#0D0C22!important;font:700 12.5px "Segoe UI",system-ui,sans-serif;text-decoration:none!important;box-shadow:0 3px 10px rgba(0,0,0,.18);transition:transform .12s,filter .12s}.bmc:hover{filter:brightness(1.04);transform:translateY(-1px)}.bmc svg{width:16px;height:16px;flex-shrink:0}
+@page{size:A4 landscape;margin:8mm}
+@media print{*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}html,html[data-theme="dark"]{--text:#181b26;--dim:#4b5563;--grid-line:#cbd5e1;--grid-alt:#f8fafc;--grid-head:#f1f5f9;--ok:#15803d;--warn:#b45309;--bad:#dc2626;--acc:#4f46e5;--acc2:#0284c7}body{background:#fff!important;color:#111!important;padding:0!important;min-height:0!important}.wrap{max-width:none!important;width:100%!important}.controls,.grid2,.toolbar,.bmc,.modal-bg,.toast,th:last-child,td:last-child{display:none!important}.card,.kpi,.ch-card,.alert-box{background:#fff!important;border-color:#cbd5e1!important;backdrop-filter:none!important;box-shadow:none!important}.tbl-wrap{overflow:visible!important;border-radius:0!important}table{width:100%!important;table-layout:fixed!important;background:#fff!important;color:#111!important;font-size:8.5px!important}thead{display:table-header-group}tr,.kpi,.ch-card,.alert-box{break-inside:avoid;page-break-inside:avoid}th,td{padding:4px 5px!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;vertical-align:top!important}th{background:#f1f5f9!important;color:#111!important}.mono{font-size:8px!important}.toner-list{min-width:0!important}.t-nm{width:42px!important}.t-val{width:24px!important}.t-black{background:#334155!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="brand">
+      <div class="logo"><svg width="24" height="24" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="9" stroke="#fff" stroke-width="1.8" opacity=".9"/><path d="M14 14L20.4 7.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="14" cy="14" r="2" fill="#fff"/><circle cx="20.6" cy="7.4" r="1.7" fill="#fff"/></svg></div>
+      <div><h1><span id="hTitle">NetScan Web UI</span> <span id="hVer">v3</span></h1><div class="sub" id="hSub"></div></div>
+    </div>
+    <div class="controls">
+      <select id="langSel" class="ctrl-sel" aria-label="Language"></select>
+      <button id="btnLog" class="ctrl-btn" type="button" data-i="btnLog"></button>
+      <div class="dd-wrap">
+        <button id="btnExp" class="ctrl-btn" type="button"></button>
+        <div id="mnuExp" class="dd-menu">
+          <button class="dd-item" data-exp="html" data-i="mnuExpHtml"></button>
+          <button class="dd-item" data-exp="csv"  data-i="mnuExpCsv"></button>
+          <button class="dd-item" data-exp="json" data-i="mnuExpJson"></button>
+          <button class="dd-item" data-exp="txt"  data-i="mnuExpTxt"></button>
+        </div>
+      </div>
+      <div class="dd-wrap">
+        <button id="btnTools" class="ctrl-btn" type="button"></button>
+        <div id="mnuTools" class="dd-menu">
+          <button class="dd-item" data-tool="settings" data-i="mnuToolSettings"></button>
+          <button class="dd-item" data-tool="inv"      data-i="mnuToolInv"></button>
+          <div class="dd-sep"></div>
+          <button class="dd-item" data-tool="wol"      data-i="mnuToolWol"></button>
+          <button class="dd-item" data-tool="watch"    data-i="mnuToolWatch"></button>
+          <button class="dd-item" data-tool="compare"  data-i="mnuToolCompare"></button>
+          <div class="dd-sep"></div>
+          <button class="dd-item" data-tool="shutdown" data-i="webShutdown" style="color:var(--bad)"></button>
+        </div>
+      </div>
+      <div class="dd-wrap">
+        <button id="btnHist" class="ctrl-btn" type="button"></button>
+        <div id="mnuHist" class="dd-menu">
+          <button class="dd-item" data-hist="one" data-i="mnuClearHist"></button>
+          <button class="dd-item" data-hist="all" data-i="mnuClearAll"></button>
+        </div>
+      </div>
+      <button id="btnAbout" class="ctrl-btn" type="button" data-i="btnAbout"></button>
+      <button id="btnTheme" class="ctrl-btn icon-btn" type="button" aria-label="Theme"></button>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="ctitle" data-i="cardTarget"></div>
+      <label class="lbl" data-i="lblAdapter"></label>
+      <div class="row-in">
+        <select id="adpSel" class="inp"></select>
+        <button id="btnRefAdp" class="ctrl-btn icon-btn" type="button" title="Refresh">&#x21BB;</button>
+      </div>
+      <label class="lbl" data-i="lblTarget"></label>
+      <div class="row-in">
+        <input id="inpTarget" class="inp mono" type="text">
+        <button id="btnScan" class="ctrl-btn primary" type="button" style="min-width:112px"></button>
+      </div>
+      <div class="hint" id="lblTargetInfo"></div>
+    </div>
+
+    <div class="card">
+      <div class="ctitle" data-i="cardOptions"></div>
+      <label class="lbl" data-i="lblProfile"></label>
+      <div class="seg" id="segProf">
+        <button type="button" data-p="0" data-i="profFast"></button>
+        <button type="button" data-p="1" class="active" data-i="profBalanced"></button>
+        <button type="button" data-p="2" data-i="profDeep"></button>
+      </div>
+      <div class="hint" id="lblProfHint"></div>
+      <div class="tg-list">
+        <label class="tg"><input type="checkbox" id="tgPorts" checked><span data-i="tgPorts"></span></label>
+        <label class="tg"><input type="checkbox" id="tgStealth" checked><span data-i="tgStealth"></span></label>
+        <label class="tg"><input type="checkbox" id="tgShares"><span data-i="tgShares"></span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="stat-top"><div class="stat-txt" id="lblStat"></div><div class="stat-time" id="lblTime"></div></div>
+    <div class="gbar"><span class="gfill" id="gfill"></span></div>
+    <div class="stat-det" id="lblDet"></div>
+  </div>
+
+  <div id="analyticsWrap" style="display:none">
+    <div class="kpis" id="kpiRow"></div>
+    <div class="charts">
+      <div class="ch-card"><div class="ch-title" data-i="chartRisk"></div><div class="donut-wrap" id="chRisk"></div></div>
+      <div class="ch-card"><div class="ch-title" data-i="chartOS"></div><div class="hb-list" id="chOS"></div></div>
+      <div class="ch-card"><div class="ch-title" data-i="chartVendors"></div><div class="hb-list" id="chVen"></div></div>
+    </div>
+    <div class="alert-box" id="boxLowToner"><b data-i="alertLowToner"></b><div id="txtLowToner"></div></div>
+    <div class="alert-box warn" id="boxTlsWarn"><b data-i="alertTlsCert"></b><div id="txtTlsWarn"></div></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle" data-i="cardResults"></div>
+    <div class="toolbar">
+      <div class="tb-left">
+        <input id="q" class="search" type="search">
+        <div class="pills" id="pills">
+          <button class="pill active" data-f="all" data-i="fltAll"></button>
+          <button class="pill" data-f="High" data-i="fltHigh"></button>
+          <button class="pill" data-f="Medium" data-i="fltMed"></button>
+          <button class="pill" data-f="Low" data-i="fltLow"></button>
+          <button class="pill" data-f="new" data-i="fltNew"></button>
+          <button class="pill" data-f="printer" data-i="fltPrinters"></button>
+          <button class="pill" data-f="unknown" data-i="fltUnknown"></button>
+        </div>
+      </div>
+      <div class="cnt" id="cntLbl"></div>
+    </div>
+    <div class="tbl-wrap">
+      <table id="tbl">
+        <thead><tr>
+          <th data-col="no">#</th>
+          <th data-col="ip" data-i="colIP"></th>
+          <th data-col="host" data-i="colHost"></th>
+          <th data-col="mac" data-i="colMAC"></th>
+          <th data-col="vendor" data-i="colVendor"></th>
+          <th data-col="os" data-i="colOS"></th>
+          <th data-col="ports" data-i="colPorts"></th>
+          <th data-col="risk" data-i="colRisk"></th>
+          <th data-i="colToner"></th>
+          <th data-i="colTls"></th>
+          <th data-i="colBanner"></th>
+          <th data-i="colDiff"></th>
+          <th data-i="webActions"></th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="empty" id="emptyMsg"></div>
+    </div>
+  </div>
+
+  <div class="ftr">
+    <span id="ftrLeft"></span>
+    <div class="ftr-right">
+      <span><a href="https://github.com/abdullah-erturk/Network-Inventory-Scanner" target="_blank" rel="noopener">github.com/abdullah-erturk/Network-Inventory-Scanner</a> &nbsp;·&nbsp; <a href="https://erturk-dev.netlify.app" target="_blank" rel="noopener">erturk-dev.netlify.app</a></span>
+      <a class="bmc" href="https://buymeacoffee.com/abdullaherturk" target="_blank" rel="noopener" title="buymeacoffee.com/abdullaherturk"><svg viewBox="0 0 24 24" fill="none"><path d="M5 10h11l-1.3 9.2A2 2 0 0 1 12.7 21H8.3a2 2 0 0 1-2-1.8L5 10z" fill="#0D0C22"/><path d="M16 11.5h1.5a2.5 2.5 0 0 1 0 5H15.4" stroke="#0D0C22" stroke-width="2" stroke-linecap="round"/><path d="M8.5 7.5c-.7-1 .7-2 0-3M12 7.5c-.7-1 .7-2 0-3" stroke="#0D0C22" stroke-width="1.8" stroke-linecap="round"/></svg>Buy me a coffee</a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalBg"><div class="modal" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const BOOT = /*@@BOOT_JSON@@*/{};
+const I18N = /*@@I18N_JSON@@*/{};
+const _qTok = new URLSearchParams(location.search).get("token");
+if (_qTok) { try { sessionStorage.setItem("ns_tok", _qTok); } catch(e){} }
+try { BOOT.token = sessionStorage.getItem("ns_tok") || _qTok || ""; } catch(e) { BOOT.token = _qTok || ""; }
+if (window.history && window.history.replaceState) { try { history.replaceState({}, "", "/"); } catch(e){} }
+
+let curLang = I18N[BOOT.lang] ? BOOT.lang : "en";
+let curTheme = BOOT.theme === "light" ? "light" : "dark";
+let curFilter = "all";
+let sortKey = "ip", sortAsc = true;
+let state = { busy:false, stopped:false, adapters:[], rows:[], diff:{}, settings:{}, inventory:{}, watchOn:false, watchMin:5, watchSound:true, watchNext:0 };
+let pollTmr = null, diagTmr = null, deepTmr = null, watchTmr = null, hbTmr = null;
+
+const SVG_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+const SVG_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+function t(key) {
+  let s = (I18N[curLang] && I18N[curLang][key]) || (I18N.en && I18N.en[key]) || key;
+  for (let i = 1; i < arguments.length; i++) s = s.replace("{" + (i - 1) + "}", arguments[i]);
+  return s;
+}
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 3000);
+}
+async function api(path, method, body) {
+  const opts = { method: method || "GET", headers: { "X-NetScan-Token": BOOT.token } };
+  if (body !== undefined) { opts.headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(body); }
+  const r = await fetch(path, opts);
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const ct = r.headers.get("content-type") || "";
+  return ct.indexOf("application/json") >= 0 ? r.json() : r.text();
+}
+function el(tag, cls, txt) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (txt !== undefined && txt !== null) n.textContent = String(txt);
+  return n;
+}
+function ipNum(ip) {
+  const p = String(ip || "").split(".");
+  return p.length === 4 ? (((+p[0] << 24) >>> 0) + ((+p[1] << 16) >>> 0) + ((+p[2] << 8) >>> 0) + (+p[3] >>> 0)) : 0;
+}
+
+function applyTheme(th, save) {
+  curTheme = th;
+  document.documentElement.setAttribute("data-theme", th);
+  const btn = document.getElementById("btnTheme");
+  const tip = th === "light" ? t("btnThemeDark") : t("btnThemeLight");
+  btn.innerHTML = th === "light" ? SVG_MOON : SVG_SUN;
+  btn.title = tip; btn.setAttribute("aria-label", tip);
+  if (save && !state.stopped) api("/api/prefs", "POST", { theme: th }).catch(()=>{});
+}
+
+function copyText(txt, label) {
+  if (!txt) return;
+  const done = () => toast((label ? (label + ": ") : "") + txt);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done).catch(() => { fallbackCopy(txt); done(); });
+  } else { fallbackCopy(txt); done(); }
+}
+function fallbackCopy(txt) {
+  const ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch(e){} ta.remove();
+}
+function playAlertBeep() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ctx = new AC();
+    [880, 1175].forEach((freq, idx) => {
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = "sine"; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.08, ctx.currentTime + idx * 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.14 + 0.12);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + idx * 0.14); osc.stop(ctx.currentTime + idx * 0.14 + 0.13);
+    });
+    setTimeout(() => { try { ctx.close(); } catch(e){} }, 500);
+  } catch(e){}
+}
+function updateDiffDetailText() {
+  const df = state.diff || {};
+  const det = document.getElementById("lblDet");
+  if (!df.hasPrev) det.textContent = t("dtDiffFirst");
+  else if ((df.added||[]).length && (df.removed||[]).length) det.textContent = t("dtDiff", df.added.length, df.added.join(", "), df.removed.length, df.removed.join(", "));
+  else if ((df.added||[]).length) det.textContent = t("dtDiffAdded", df.added.join(", "));
+  else if ((df.removed||[]).length) det.textContent = t("dtDiffRemoved", df.removed.join(", "));
+  else det.textContent = t("dtDiffSame");
+}
+
+function applyStoppedUi() {
+  const ftr = document.getElementById("ftrLeft");
+  ftr.textContent = t("webStopped") + " · " + t("footerBy", BOOT.version);
+  ftr.style.color = "var(--bad)";
+  const st = document.getElementById("lblStat");
+  st.textContent = t("webStopped");
+  st.style.color = "var(--bad)";
+  document.getElementById("lblDet").textContent = t("webStoppedHint");
+  document.getElementById("gfill").classList.add("err");
+  document.getElementById("btnScan").disabled = true;
+  document.getElementById("btnRefAdp").disabled = true;
+  document.getElementById("btnExp").disabled = true;
+  document.getElementById("btnHist").disabled = true;
+  document.querySelectorAll("#mnuTools .dd-item").forEach(it => {
+    const tk = it.getAttribute("data-tool");
+    if (tk === "compare") return;
+    it.disabled = true;
+    it.style.opacity = ".5";
+    it.style.cursor = "default";
+    if (tk === "shutdown") {
+      it.setAttribute("data-i", "webStopped");
+      it.textContent = t("webStopped");
+    }
+  });
+}
+
+function applyLang(code, save) {
+  if (!I18N[code]) code = "en";
+  curLang = code;
+  document.documentElement.lang = code;
+  document.title = t("webTitle") + " " + BOOT.version;
+  document.getElementById("hTitle").textContent = t("webTitle");
+  document.getElementById("hVer").textContent = BOOT.version;
+  document.getElementById("hSub").textContent = t("webSub");
+  document.getElementById("btnExp").textContent = t("btnExport") + " \u25BE";
+  document.getElementById("btnTools").textContent = t("btnTools") + " \u25BE";
+  document.getElementById("btnHist").textContent = t("btnHistory") + " \u25BE";
+  document.getElementById("q").placeholder = t("phSearch");
+  document.getElementById("inpTarget").placeholder = t("phTarget");
+  document.getElementById("ftrLeft").textContent = (state.stopped ? t("webStopped") : t("webConnected")) + " · " + t("footerBy", BOOT.version);
+  document.querySelectorAll("[data-i]").forEach(e => { e.textContent = t(e.getAttribute("data-i")); });
+  updateProfHint();
+  updateScanBtn();
+  applyTheme(curTheme, false);
+  if (state.stopped) applyStoppedUi();
+  renderAll();
+  if (save && !state.stopped) api("/api/prefs", "POST", { lang: code }).catch(()=>{});
+}
+
+function getProf() {
+  const b = document.querySelector("#segProf button.active");
+  return b ? +b.getAttribute("data-p") : 1;
+}
+function updateProfHint() {
+  const p = getProf();
+  document.getElementById("lblProfHint").textContent = p === 0 ? t("hintFast") : (p === 2 ? t("hintDeep") : t("hintBalanced"));
+}
+function updateScanBtn() {
+  const b = document.getElementById("btnScan");
+  b.textContent = state.busy ? t("btnStop") : t("btnScan");
+  b.classList.toggle("primary", !state.busy);
+  b.classList.toggle("danger", state.busy);
+}
+
+function renderAdapters() {
+  const sel = document.getElementById("adpSel");
+  sel.textContent = "";
+  const list = state.adapters || [];
+  if (!list.length) {
+    sel.appendChild(el("option", "", t("adpNone")));
+    return;
+  }
+  list.forEach((a, idx) => {
+    const o = el("option", "", a.Display); o.value = idx;
+    sel.appendChild(o);
+  });
+  const inp = document.getElementById("inpTarget");
+  if (!inp.value.trim() && list[0]) inp.value = list[0].CIDR;
+  updateTargetHint();
+}
+function updateTargetHint() {
+  const sel = document.getElementById("adpSel");
+  const idx = +sel.value;
+  const a = (state.adapters || [])[idx];
+  const elH = document.getElementById("lblTargetInfo");
+  elH.textContent = a ? (a.Alias + "  |  MAC: " + a.MAC + "  |  " + a.CIDR) : "";
+}
+
+function renderCharts() {
+  const rows = state.rows || [];
+  const wrap = document.getElementById("analyticsWrap");
+  if (!rows.length) { wrap.style.display = "none"; return; }
+  wrap.style.display = "block";
+
+  const hi = rows.filter(r => r.Risk === "High").length;
+  const med = rows.filter(r => r.Risk === "Medium").length;
+  const low = rows.filter(r => r.Risk === "Low").length;
+  const nw = rows.filter(r => r.IsNew).length;
+  const prt = rows.filter(r => r.OS === "Printer" || r.IsPrinterMib).length;
+  const unk = rows.filter(r => r.IsUnknown).length;
+
+  const kpiRow = document.getElementById("kpiRow");
+  kpiRow.textContent = "";
+  const kpis = [
+    ["statTotal", rows.length, ""], ["statHigh", hi, "high"], ["statMed", med, "med"],
+    ["statLow", low, "low"], ["statNew", nw, "new"], ["statPrinters", prt, ""]
+  ];
+  if (unk > 0) kpis.push(["statUnknown", unk, "high"]);
+  kpis.forEach(k => {
+    const c = el("div", "kpi " + k[2]);
+    c.appendChild(el("div", "k", t(k[0])));
+    c.appendChild(el("div", "v", k[1]));
+    kpiRow.appendChild(c);
+  });
+
+  // Risk Donut SVG
+  const tot = Math.max(1, rows.length), C = 2 * Math.PI * 36;
+  const segs = [{ k:"riskHigh", v:hi, c:"var(--bad)" }, { k:"riskMed", v:med, c:"var(--warn)" }, { k:"riskLow", v:low, c:"var(--ok)" }];
+  let off = 0, circles = "";
+  segs.forEach(s => {
+    if (s.v <= 0) return;
+    const len = (s.v / tot) * C;
+    circles += '<circle cx="46" cy="46" r="36" fill="none" stroke="' + s.c + '" stroke-width="11" stroke-dasharray="' + len.toFixed(1) + ' ' + C.toFixed(1) + '" stroke-dashoffset="' + (-off).toFixed(1) + '"/>';
+    off += len;
+  });
+  const chR = document.getElementById("chRisk");
+  chR.innerHTML = '<svg width="92" height="92" viewBox="0 0 92 92" style="transform:rotate(-90deg);flex-shrink:0"><circle cx="46" cy="46" r="36" fill="none" stroke="var(--grid-line)" stroke-width="11"/>' + circles + '</svg><div class="leg" id="chRLeg"></div>';
+  const leg = document.getElementById("chRLeg");
+  segs.forEach(s => {
+    const it = el("div", "leg-it");
+    const dt = el("span", "dot"); dt.style.background = s.c;
+    it.appendChild(dt); it.appendChild(el("span", "", t(s.k) + ": " + s.v));
+    leg.appendChild(it);
+  });
+
+  function countBars(id, prop) {
+    const map = {};
+    rows.forEach(r => { const k = r[prop] || "Unknown"; map[k] = (map[k] || 0) + 1; });
+    const arr = Object.keys(map).map(k => ({ n:k, c:map[k] })).sort((a,b) => b.c - a.c).slice(0, 6);
+    const mx = Math.max(1, ...arr.map(x => x.c));
+    const box = document.getElementById(id); box.textContent = "";
+    arr.forEach(x => {
+      const row = el("div", "hb-row");
+      const nm = el("span", "hb-nm", x.n); nm.title = x.n;
+      const tr = el("span", "hb-tr");
+      const fl = el("span", "hb-fl"); fl.style.width = Math.round((x.c / mx) * 100) + "%";
+      tr.appendChild(fl);
+      row.appendChild(nm); row.appendChild(tr); row.appendChild(el("span", "hb-v", x.c));
+      box.appendChild(row);
+    });
+  }
+  countBars("chOS", "OS");
+  countBars("chVen", "Vendor");
+
+  const lowT = rows.filter(r => r.HasLowToner).map(r => r.IPAddress + " (" + r.Hostname + "): " + r.Toner);
+  const bLT = document.getElementById("boxLowToner");
+  bLT.classList.toggle("show", lowT.length > 0);
+  document.getElementById("txtLowToner").textContent = lowT.join("  |  ");
+
+  const tlsW = rows.filter(r => r.TlsCert && (r.TlsCert.IsExpired || r.TlsCert.ExpiringSoon)).map(r => r.IPAddress + " [" + r.TlsCert.Subject + "] — " + (r.TlsCert.IsExpired ? ("EXPIRED " + r.TlsCert.ExpiryDate) : (r.TlsCert.DaysLeft + "d")));
+  const bTW = document.getElementById("boxTlsWarn");
+  bTW.classList.toggle("show", tlsW.length > 0);
+  document.getElementById("txtTlsWarn").textContent = tlsW.join("  |  ");
+}
+
+function renderTable() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const tbody = document.getElementById("tbody");
+  tbody.textContent = "";
+  let list = (state.rows || []).slice();
+  list = list.filter(r => {
+    if (curFilter === "new" && !r.IsNew) return false;
+    if (curFilter === "printer" && r.OS !== "Printer" && !r.IsPrinterMib) return false;
+    if (curFilter === "unknown" && !r.IsUnknown) return false;
+    if ((curFilter === "High" || curFilter === "Medium" || curFilter === "Low") && r.Risk !== curFilter) return false;
+    if (q) {
+      const hay = (r.IPAddress + " " + r.Hostname + " " + (r.Alias||"") + " " + r.MACAddress + " " + r.Vendor + " " + r.OS + " " + (r.OpenPorts||[]).join(",") + " " + r.Banner + " " + r.Toner).toLowerCase();
+      if (hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+  list.sort((a, b) => {
+    let d = 0;
+    if (sortKey === "ip" || sortKey === "no") d = ipNum(a.IPAddress) - ipNum(b.IPAddress);
+    else d = String(a[sortKey] || "").localeCompare(String(b[sortKey] || ""));
+    return sortAsc ? d : -d;
+  });
+
+  list.forEach((r, idx) => {
+    const tr = el("tr");
+    tr.addEventListener("click", e => { if (e.target.tagName !== "BUTTON") openDetails(r); });
+    tr.appendChild(el("td", "", idx + 1));
+    tr.appendChild(el("td", "mono", r.IPAddress));
+    const hName = r.Alias ? (r.Alias + " (" + r.Hostname + ")") : r.Hostname;
+    tr.appendChild(el("td", "", hName));
+    tr.appendChild(el("td", "mono", r.MACAddress));
+    tr.appendChild(el("td", "", r.Vendor));
+    tr.appendChild(el("td", "", r.OS));
+    tr.appendChild(el("td", "mono", (r.OpenPorts && r.OpenPorts.length) ? r.OpenPorts.join(", ") : t("none")));
+    const rKey = r.Risk === "High" ? "riskHigh" : (r.Risk === "Medium" ? "riskMed" : "riskLow");
+    tr.appendChild(el("td", "r-" + r.Risk, t(rKey)));
+
+    // Toner column
+    const tdT = el("td");
+    if ((r.Supplies && r.Supplies.length) || (r.PageCount !== null && r.PageCount >= 0)) {
+      const box = el("div", "toner-list");
+      (r.Supplies || []).forEach(sp => {
+        const pct = sp.Percent;
+        const low = pct >= 0 && pct <= 15 && sp.SupplyType !== 4;
+        const rw = el("div", "t-row" + (low ? " t-low" : "")); rw.title = sp.Name;
+        rw.appendChild(el("span", "t-nm", sp.Name));
+        const bar = el("span", "t-bar");
+        const fl = el("span", "t-fill " + (pct === -3 ? "t-ok" : ("t-" + sp.ColorKey)));
+        fl.style.width = (pct >= 0 ? Math.min(100, pct) : (pct === -3 ? 100 : 0)) + "%";
+        bar.appendChild(fl); rw.appendChild(bar);
+        rw.appendChild(el("span", "t-val", pct >= 0 ? (pct + "%") : (pct === -3 ? t("tonerOk") : t("tonerUnk"))));
+        box.appendChild(rw);
+      });
+      if (r.PageCount !== null && r.PageCount >= 0) box.appendChild(el("div", "t-pg", t("pagesLbl", r.PageCount.toLocaleString())));
+      tdT.appendChild(box);
+    } else tdT.textContent = "-";
+    tr.appendChild(tdT);
+
+    // TLS column
+    const tdC = el("td");
+    if (r.TlsCert && r.TlsCert.Valid) {
+      const c = r.TlsCert;
+      tdC.className = c.IsExpired ? "tls-bad" : (c.ExpiringSoon ? "tls-warn" : "tls-ok");
+      tdC.textContent = c.IsExpired ? (t("tlsExpired") + " (" + c.ExpiryDate + ")") : (c.ExpiryDate + " (" + t("tlsSoon", c.DaysLeft) + ")");
+      tdC.title = "CN=" + c.Subject + " | " + c.Issuer;
+    } else tdC.textContent = "-";
+    tr.appendChild(tdC);
+
+    tr.appendChild(el("td", "", r.Banner || ""));
+    const tdS = el("td");
+    if (r.IsUnknown) { tdS.className = "tag-unk"; tdS.textContent = t("diffTagUnk"); }
+    else if (r.Trusted) { tdS.className = "tag-trust"; tdS.textContent = t("diffTagTrusted"); }
+    else if (r.IsNew) { tdS.className = "tag-new"; tdS.textContent = t("diffTagNew"); }
+    else tdS.textContent = "-";
+    tr.appendChild(tdS);
+
+    const tdA = el("td");
+    const bD = el("button", "mini-btn", t("webOpenBtn"));
+    bD.addEventListener("click", () => openDetails(r));
+    tdA.appendChild(bD);
+    tr.appendChild(tdA);
+    tbody.appendChild(tr);
+  });
+
+  const empty = document.getElementById("emptyMsg");
+  if ((state.rows || []).length === 0) { empty.style.display = "block"; empty.textContent = t("webNoScanYet"); }
+  else if (list.length === 0) { empty.style.display = "block"; empty.textContent = t("noMatches"); }
+  else empty.style.display = "none";
+  document.getElementById("cntLbl").textContent = (state.rows || []).length ? t("showingCount", list.length, state.rows.length) : "";
+}
+
+function renderAll() { renderCharts(); renderTable(); }
+
+let modalCleanup = null;
+function showModal(title, sub, bodyEl, footerBtns, wide) {
+  if (modalCleanup) { try { modalCleanup(); } catch(e){} modalCleanup = null; }
+  const box = document.getElementById("modalBox");
+  box.className = wide ? "modal wide" : "modal";
+  box.textContent = "";
+  const hdr = el("div", "m-hdr");
+  const hl = el("div");
+  hl.appendChild(el("h2", "", title));
+  if (sub) hl.appendChild(el("div", "m-sub", sub));
+  const x = el("button", "ctrl-btn icon-btn", "\u2715"); x.addEventListener("click", closeModal);
+  hdr.appendChild(hl); hdr.appendChild(x); box.appendChild(hdr);
+  box.appendChild(bodyEl);
+  const ftr = el("div", "m-ftr");
+  (footerBtns || []).forEach(b => ftr.appendChild(b));
+  const cl = el("button", "ctrl-btn", t("btnCloseDlg")); cl.addEventListener("click", closeModal);
+  ftr.appendChild(cl);
+  box.appendChild(ftr);
+  document.getElementById("modalBg").classList.add("open");
+}
+function closeModal() {
+  if (modalCleanup) { try { modalCleanup(); } catch(e){} modalCleanup = null; }
+  clearInterval(diagTmr); diagTmr = null;
+  clearInterval(deepTmr); deepTmr = null;
+  if (!state.stopped) {
+    api("/api/diag/stop", "POST", {}).catch(()=>{});
+    api("/api/deep/stop", "POST", {}).catch(()=>{});
+  }
+  document.getElementById("modalBg").classList.remove("open");
+}
+
+function openDetails(r) {
+  const wrap = el("div");
+  const kv = el("div", "kv-grid");
+  const addKv = (k, v, cls) => { kv.appendChild(el("div", "kv-k", k)); kv.appendChild(el("div", "kv-v " + (cls||""), v)); };
+  addKv(t("colIP"), r.IPAddress, "mono");
+  addKv(t("colHost"), r.Hostname);
+  addKv(t("colMAC"), r.MACAddress, "mono");
+  addKv(t("colVendor"), r.Vendor);
+  addKv(t("colOS"), r.OS);
+  addKv(t("detPing"), r.PingBlocked ? t("detPingBlocked") : t("detTtlMs", r.TTL, r.LatencyMs));
+  addKv(t("colPorts"), (r.OpenPorts && r.OpenPorts.length) ? r.OpenPorts.join(", ") : t("none"), "mono");
+  addKv(t("colRisk"), t(r.Risk === "High" ? "riskHigh" : (r.Risk === "Medium" ? "riskMed" : "riskLow")), "r-" + r.Risk);
+  if (r.Discovery) addKv(t("detDiscovery"), r.Discovery);
+  if (r.TlsCert && r.TlsCert.Valid) addKv(t("detTlsCert"), t("detTlsVal", r.TlsCert.Subject, r.TlsCert.Issuer, r.TlsCert.ExpiryDate, r.TlsCert.DaysLeft), r.TlsCert.IsExpired ? "tls-bad" : (r.TlsCert.ExpiringSoon ? "tls-warn" : "tls-ok"));
+  if (r.Alias || r.Trusted || r.IsUnknown || r.Note) addKv(t("detInventory"), [r.Alias, r.Location ? ("["+r.Location+"]") : "", r.Trusted ? t("detTrusted") : (r.IsUnknown ? t("detUnauthorized") : ""), r.Note].filter(Boolean).join(" · "));
+  wrap.appendChild(kv);
+
+  if ((r.Supplies && r.Supplies.length) || (r.PageCount !== null && r.PageCount >= 0)) {
+    wrap.appendChild(el("div", "lbl", t("detToner")));
+    if (r.PageCount !== null && r.PageCount >= 0) wrap.appendChild(el("div", "hint", t("detPages") + ": " + r.PageCount.toLocaleString()));
+    const tl = el("div", "toner-list"); tl.style.marginTop = "6px";
+    (r.Supplies || []).forEach(sp => {
+      const pct = sp.Percent, low = pct >= 0 && pct <= 15 && sp.SupplyType !== 4;
+      const rw = el("div", "t-row" + (low ? " t-low" : ""));
+      const nm = el("span", "t-nm", sp.Name); nm.style.width = "180px"; rw.appendChild(nm);
+      const bar = el("span", "t-bar"); bar.style.height = "9px";
+      const fl = el("span", "t-fill " + (pct === -3 ? "t-ok" : ("t-" + sp.ColorKey)));
+      fl.style.width = (pct >= 0 ? Math.min(100, pct) : (pct === -3 ? 100 : 0)) + "%";
+      bar.appendChild(fl); rw.appendChild(bar);
+      rw.appendChild(el("span", "t-val", pct >= 0 ? (pct + "%") : (pct === -3 ? t("tonerOk") : t("tonerUnk"))));
+      tl.appendChild(rw);
+    });
+    wrap.appendChild(tl);
+  }
+
+  if (r.Banner) { wrap.appendChild(el("div", "lbl", t("colBanner"))); wrap.appendChild(el("div", "term", r.Banner)); }
+
+  const rMap = { telnet:"detRiskTelnet", ftp:"detRiskFtp", rdp:"detRiskRdp", smbc:"detRiskSmbC", vnc:"detRiskVnc", redis:"detRiskRedis", db:"detRiskDb", tlsexp:"detRiskTlsExp" };
+  wrap.appendChild(el("div", "lbl", t("detRiskWhy")));
+  const rTxt = (r.RiskReasons && r.RiskReasons.length) ? r.RiskReasons.map(k => "• " + t(rMap[k] || k)).join("\n") : t("detRiskNone");
+  wrap.appendChild(el("div", "hint", rTxt));
+
+  wrap.appendChild(el("div", "lbl", t("webQuickConn")));
+  const acts = el("div", "act-grid");
+  const mkAct = (label, fn) => { const b = el("button", "ctrl-btn", label); b.addEventListener("click", fn); acts.appendChild(b); };
+  mkAct("HTTP", () => window.open("http://" + r.IPAddress, "_blank"));
+  mkAct("HTTPS", () => window.open("https://" + r.IPAddress, "_blank"));
+  mkAct("RDP", () => openRdpModal(r.IPAddress));
+  mkAct("SSH", () => api("/api/launch", "POST", { kind:"ssh", ip:r.IPAddress }).then(res => toast(res.ok ? ("SSH -> " + r.IPAddress) : (res.error || "Error"))).catch(e => toast(e.message)));
+  mkAct("SMB", () => api("/api/launch", "POST", { kind:"smb", ip:r.IPAddress }).then(res => toast(res.ok ? ("SMB -> \\\\" + r.IPAddress) : (res.error || "Error"))).catch(e => toast(e.message)));
+  mkAct(t("diagPing") + " / " + t("diagTrace"), () => openDiag(r.IPAddress));
+  mkAct(t("dlgDeep"), () => openDeep(r.IPAddress));
+  if (r.MACAddress && r.MACAddress !== "N/A") {
+    mkAct("Wake-on-LAN", () => api("/api/wol", "POST", { mac:r.MACAddress, bcast:"" }).then(() => toast(t("wolSent", r.MACAddress))));
+    mkAct(t("mnuEditInv"), () => openEditInv(r.MACAddress, r.IPAddress));
+  }
+  wrap.appendChild(acts);
+
+  const cpRow = el("div", "act-grid");
+  const mkCp = (label, val) => { const b = el("button", "mini-btn", label); b.onclick = () => copyText(val, label); cpRow.appendChild(b); };
+  mkCp(t("mnuCopyIP"), r.IPAddress);
+  if (r.MACAddress && r.MACAddress !== "N/A") mkCp(t("mnuCopyMAC"), r.MACAddress);
+  if (r.Hostname && r.Hostname !== "N/A") mkCp(t("mnuCopyHost"), r.Hostname);
+  const fullRow = [r.IPAddress, r.Hostname, r.MACAddress, r.Vendor, r.OS, (r.OpenPorts||[]).join(", "), r.Risk, r.Toner || "", r.Banner || ""].join("\t");
+  mkCp(t("mnuCopyRow"), fullRow);
+  wrap.appendChild(cpRow);
+
+  showModal(t("dlgDetails"), t("detSub", r.IPAddress), wrap, []);
+}
+
+function openRdpModal(ip) {
+  const wrap = el("div");
+  wrap.appendChild(el("label", "lbl", t("rdpPortLbl")));
+  const pInp = el("input", "inp");
+  pInp.type = "number"; pInp.min = "1"; pInp.max = "65535"; pInp.value = "3389";
+  wrap.appendChild(pInp);
+  const doGo = async () => {
+    const raw = pInp.value.trim();
+    const p = raw === "" ? 3389 : parseInt(raw, 10);
+    if (!Number.isInteger(p) || p < 1 || p > 65535) { toast(t("rdpBadPort")); pInp.focus(); pInp.select(); return; }
+    try {
+      const res = await api("/api/launch", "POST", { kind:"rdp", ip:ip, port:p });
+      if (res && res.ok) { closeModal(); toast("RDP -> " + ip + ":" + p); }
+      else toast((res && res.error) || "RDP error");
+    } catch(e) { toast(e.message); }
+  };
+  pInp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); doGo(); } });
+  const bGo = el("button", "ctrl-btn primary", t("rdpConnect"));
+  bGo.addEventListener("click", doGo);
+  showModal(t("dlgRdp"), t("rdpSub", ip), wrap, [bGo]);
+  setTimeout(() => { pInp.focus(); pInp.select(); }, 30);
+}
+
+function openDiag(ip) {
+  const wrap = el("div");
+  let mode = "ping";
+  const top = el("div", "row-in");
+  const seg = el("div", "seg"); seg.style.width = "300px";
+  const b1 = el("button", "active", t("diagPing")), b2 = el("button", "", t("diagTrace"));
+  b1.onclick = () => { mode="ping"; b1.classList.add("active"); b2.classList.remove("active"); };
+  b2.onclick = () => { mode="trace"; b2.classList.add("active"); b1.classList.remove("active"); };
+  seg.appendChild(b1); seg.appendChild(b2);
+  const bRun = el("button", "ctrl-btn primary", t("diagStart"));
+  top.appendChild(seg); top.appendChild(bRun); wrap.appendChild(top);
+  const term = el("div", "term", ""); wrap.appendChild(term);
+  let active = false;
+  const stopD = async () => {
+    clearInterval(diagTmr); diagTmr = null; active = false;
+    bRun.textContent = t("diagStart"); bRun.classList.add("primary"); bRun.classList.remove("danger");
+    await api("/api/diag/stop", "POST", {}).catch(()=>{});
+  };
+  const startD = async () => {
+    term.textContent = ""; active = true;
+    bRun.textContent = t("diagStop"); bRun.classList.remove("primary"); bRun.classList.add("danger");
+    await api("/api/diag/start", "POST", { ip, mode });
+    diagTmr = setInterval(async () => {
+      try {
+        const d = await api("/api/diag/poll");
+        if (d.chunk) { term.textContent += d.chunk; term.scrollTop = term.scrollHeight; }
+        if (!d.running) stopD();
+      } catch { stopD(); }
+    }, 250);
+  };
+  bRun.onclick = () => active ? stopD() : startD();
+  showModal(t("dlgDiag"), t("diagSub", ip), wrap, []);
+  startD();
+}
+
+function openDeep(ip) {
+  const wrap = el("div");
+  const top = el("div", "row-in");
+  const inp = el("input", "inp mono"); inp.value = "1-1024";
+  const bGo = el("button", "ctrl-btn primary", t("deepStart")); bGo.style.minWidth = "120px";
+  top.appendChild(inp); top.appendChild(bGo); wrap.appendChild(top);
+  const gb = el("div", "gbar"); gb.style.marginTop = "10px";
+  const gf = el("span", "gfill"); gb.appendChild(gf); wrap.appendChild(gb);
+  const st = el("div", "hint", ""); wrap.appendChild(st);
+  const term = el("div", "term", ""); wrap.appendChild(term);
+  let active = false;
+  const startP = async () => {
+    const m = inp.value.trim().match(/^(\d{1,5})\s*-\s*(\d{1,5})$/);
+    if (!m || +m[1] < 1 || +m[2] > 65535 || +m[1] > +m[2]) { toast(t("deepBadRange")); return; }
+    active = true; term.textContent = ""; gf.style.width = "0%";
+    bGo.textContent = t("diagStop"); bGo.classList.remove("primary"); bGo.classList.add("danger");
+    await api("/api/deep/start", "POST", { ip, p1:+m[1], p2:+m[2] });
+    deepTmr = setInterval(async () => {
+      try {
+        const d = await api("/api/deep/poll");
+        const pct = d.total > 0 ? Math.round((d.scanned / d.total) * 100) : 0;
+        gf.style.width = pct + "%";
+        st.textContent = d.done ? t("deepDone", (d.open||[]).length, d.elapsed) : t("deepScanning", +m[1], +m[2], d.scanned, d.total);
+        if (d.done) {
+          clearInterval(deepTmr); deepTmr = null; active = false; gf.style.width = "100%";
+          bGo.textContent = t("deepStart"); bGo.classList.add("primary"); bGo.classList.remove("danger");
+          term.textContent = (d.open && d.open.length) ? d.open.map(x => "TCP/" + String(x.port).padEnd(6) + " OPEN   " + x.svc).join("\n") : t("deepNone");
+        }
+      } catch { clearInterval(deepTmr); deepTmr = null; active = false; }
+    }, 180);
+  };
+  bGo.onclick = () => { if (active) api("/api/deep/stop", "POST", {}); else startP(); };
+  showModal(t("dlgDeep"), t("deepSub", ip), wrap, []);
+}
+
+function openSettings() {
+  const s = state.settings || {};
+  const wrap = el("div");
+  wrap.appendChild(el("label", "lbl", t("setPortPreset")));
+  const seg = el("div", "seg");
+  let preset = s.portPreset || 0;
+  [t("setPresStd"), t("setPresExt"), t("setPresCustom")].forEach((tx, idx) => {
+    const b = el("button", idx === preset ? "active" : "", tx);
+    b.onclick = () => { preset = idx; seg.querySelectorAll("button").forEach((x,j)=>x.classList.toggle("active", j===idx)); fC.disabled = (idx !== 2); };
+    seg.appendChild(b);
+  });
+  wrap.appendChild(seg);
+  wrap.appendChild(el("label", "lbl", t("setCustomLbl")));
+  const fC = el("input", "inp mono"); fC.value = s.customPorts || "21,22,23,80,443,445,3306,3389,5900,8080,9100"; fC.disabled = (preset !== 2);
+  wrap.appendChild(fC);
+  wrap.appendChild(el("label", "lbl", t("setSnmpLbl")));
+  const fS = el("input", "inp mono"); fS.value = s.snmpCommunity || "public";
+  wrap.appendChild(fS);
+  const tgl = el("div", "tg-list");
+  const mkT = (key, val) => { const l = el("label", "tg"); const i = el("input"); i.type="checkbox"; i.checked = !!val; l.appendChild(i); l.appendChild(el("span","",t(key))); tgl.appendChild(l); return i; };
+  const tRes = mkT("setTgResolve", s.doResolve !== false);
+  const tMdn = mkT("setTgMdns", s.doMdns !== false);
+  const tTls = mkT("setTgTls", s.doTls !== false);
+  wrap.appendChild(tgl);
+  const bSave = el("button", "ctrl-btn primary", t("btnOK"));
+  bSave.onclick = async () => {
+    const payload = { portPreset:preset, customPorts:fC.value.trim(), snmpCommunity:fS.value.trim()||"public", doResolve:tRes.checked, doMdns:tMdn.checked, doTls:tTls.checked };
+    await api("/api/settings", "POST", payload);
+    state.settings = payload;
+    closeModal(); toast(t("setSaved"));
+  };
+  showModal(t("dlgSettings"), t("setSub"), wrap, [bSave]);
+}
+
+function openEditInv(mac, subIp) {
+  const cur = (state.inventory || {})[mac] || { Alias:"", Location:"", Note:"", Trusted:true };
+  const wrap = el("div");
+  wrap.appendChild(el("label", "lbl", t("invAlias"))); const f1 = el("input", "inp"); f1.value = cur.Alias || ""; wrap.appendChild(f1);
+  wrap.appendChild(el("label", "lbl", t("invLocation"))); const f2 = el("input", "inp"); f2.value = cur.Location || ""; wrap.appendChild(f2);
+  wrap.appendChild(el("label", "lbl", t("invNote"))); const f3 = el("input", "inp"); f3.value = cur.Note || ""; wrap.appendChild(f3);
+  const lT = el("label", "tg"); lT.style.marginTop = "12px"; const cT = el("input"); cT.type = "checkbox"; cT.checked = !!cur.Trusted;
+  lT.appendChild(cT); lT.appendChild(el("span", "", t("invTrusted"))); wrap.appendChild(lT);
+  const bRem = el("button", "ctrl-btn", t("invRemove"));
+  bRem.onclick = async () => {
+    const d = await api("/api/inventory", "POST", { action:"remove", mac });
+    state.inventory = d.inventory; state.rows = d.rows; renderAll(); closeModal();
+  };
+  const bSv = el("button", "ctrl-btn primary", t("btnOK"));
+  bSv.onclick = async () => {
+    const d = await api("/api/inventory", "POST", { action:"save", mac, alias:f1.value.trim(), location:f2.value.trim(), note:f3.value.trim(), trusted:cT.checked });
+    state.inventory = d.inventory; state.rows = d.rows; renderAll(); closeModal();
+  };
+  showModal(t("dlgInv"), mac + (subIp ? (" · " + subIp) : ""), wrap, [bRem, bSv]);
+}
+
+async function openInventoryMgr() {
+  if (!state.stopped) {
+    try {
+      const sync = await api("/api/inventory", "POST", { action:"list" });
+      if (sync && sync.inventory) { state.inventory = sync.inventory; state.rows = sync.rows || state.rows; renderAll(); }
+    } catch(e){}
+  }
+  const wrap = el("div");
+  wrap.appendChild(el("div", "hint", t("invHint")));
+  const tw = el("div", "tbl-wrap"); tw.style.marginTop = "10px";
+  const tb = el("table");
+  const th = el("thead"); const trH = el("tr");
+  const thChk = el("th"); thChk.style.width = "32px";
+  const chkAll = el("input"); chkAll.type = "checkbox"; chkAll.style.cursor = "pointer";
+  thChk.appendChild(chkAll); trH.appendChild(thChk);
+  [t("colMAC"), t("invColAlias"), t("invColLoc"), t("invColTrust"), t("invColNote"), ""].forEach(x => trH.appendChild(el("th", "", x)));
+  th.appendChild(trH); tb.appendChild(th);
+  const body = el("tbody");
+  tb.appendChild(body); tw.appendChild(tb); wrap.appendChild(tw);
+
+  const bRemSel = el("button", "ctrl-btn danger", t("invRemove")); bRemSel.disabled = true;
+  const bAll = el("button", "ctrl-btn primary", t("invTrustAll")); bAll.disabled = !(state.rows && state.rows.length);
+
+  let keys = [];
+  let selected = new Set();
+  let lastIdx = -1;
+
+  const syncSelection = () => {
+    const trs = body.querySelectorAll("tr[data-mac]");
+    trs.forEach(tr => {
+      const m = tr.getAttribute("data-mac");
+      const on = selected.has(m);
+      tr.classList.toggle("inv-sel", on);
+      const cb = tr.querySelector("input[type='checkbox']");
+      if (cb) cb.checked = on;
+    });
+    chkAll.checked = keys.length > 0 && selected.size === keys.length;
+    chkAll.indeterminate = selected.size > 0 && selected.size < keys.length;
+    bRemSel.disabled = selected.size === 0;
+    bRemSel.textContent = selected.size > 1 ? (t("invRemove") + " (" + selected.size + ")") : t("invRemove");
+  };
+
+  const removeMacs = async (macList) => {
+    if (!macList || !macList.length) return;
+    const d = await api("/api/inventory", "POST", { action:"removeMany", macs:macList });
+    state.inventory = d.inventory; state.rows = d.rows; renderAll();
+    macList.forEach(m => selected.delete(m));
+    rebuildRows();
+    toast(t("invSaved", d.trustedCount));
+  };
+
+  const toggleIndex = (idx, shiftKey, forceState) => {
+    if (shiftKey && lastIdx >= 0 && lastIdx < keys.length) {
+      const lo = Math.min(lastIdx, idx), hi = Math.max(lastIdx, idx);
+      const want = forceState !== undefined ? forceState : !selected.has(keys[idx]);
+      for (let i = lo; i <= hi; i++) { if (want) selected.add(keys[i]); else selected.delete(keys[i]); }
+    } else {
+      const m = keys[idx];
+      const want = forceState !== undefined ? forceState : !selected.has(m);
+      if (want) selected.add(m); else selected.delete(m);
+    }
+    lastIdx = idx;
+    syncSelection();
+  };
+
+  const rebuildRows = () => {
+    body.textContent = "";
+    keys = Object.keys(state.inventory || {}).sort();
+    selected = new Set(Array.from(selected).filter(m => state.inventory && state.inventory[m]));
+    lastIdx = -1;
+    if (!keys.length) {
+      const tr = el("tr"); const td = el("td", "empty", t("invNone")); td.colSpan = 7; td.style.display = "table-cell"; tr.appendChild(td); body.appendChild(tr);
+      syncSelection();
+      return;
+    }
+    keys.forEach((m, idx) => {
+      const e = state.inventory[m];
+      const tr = el("tr"); tr.setAttribute("data-mac", m);
+      const tdC = el("td");
+      const cb = el("input"); cb.type = "checkbox"; cb.style.cursor = "pointer";
+      cb.addEventListener("click", ev => { ev.stopPropagation(); toggleIndex(idx, ev.shiftKey, cb.checked); });
+      tdC.appendChild(cb); tr.appendChild(tdC);
+      tr.appendChild(el("td", "mono", m)); tr.appendChild(el("td", "", e.Alias)); tr.appendChild(el("td", "", e.Location));
+      tr.appendChild(el("td", "", e.Trusted ? t("btnYes") : t("btnNo"))); tr.appendChild(el("td", "", e.Note));
+      const td = el("td");
+      const ac = el("div", "act-cell");
+      const bEd = el("button", "mini-btn", t("webEditBtn"));
+      bEd.onclick = ev => { ev.stopPropagation(); openEditInv(m, ""); };
+      const bRm = el("button", "mini-btn danger", t("invRemove"));
+      bRm.onclick = ev => { ev.stopPropagation(); removeMacs([m]); };
+      ac.appendChild(bEd); ac.appendChild(bRm); td.appendChild(ac); tr.appendChild(td);
+      tr.addEventListener("click", ev => {
+        if (ev.shiftKey) { try { window.getSelection().removeAllRanges(); } catch(e){} }
+        toggleIndex(idx, ev.shiftKey);
+      });
+      body.appendChild(tr);
+    });
+    syncSelection();
+  };
+
+  chkAll.onclick = () => {
+    if (chkAll.checked) keys.forEach(m => selected.add(m)); else selected.clear();
+    syncSelection();
+  };
+  bRemSel.onclick = () => removeMacs(Array.from(selected));
+  bAll.onclick = async () => {
+    const d = await api("/api/inventory", "POST", { action:"trustAll" });
+    state.inventory = d.inventory; state.rows = d.rows; renderAll();
+    rebuildRows();
+    toast(t("invSaved", d.trustedCount));
+  };
+
+  rebuildRows();
+  showModal(t("dlgInv"), t("invSub"), wrap, [bAll, bRemSel], true);
+
+  const onKey = ev => {
+    const tag = (document.activeElement && document.activeElement.tagName) || "";
+    if (tag === "INPUT" && document.activeElement.type !== "checkbox") return;
+    if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "a") {
+      ev.preventDefault();
+      keys.forEach(m => selected.add(m));
+      syncSelection();
+    } else if (ev.key === "Delete" && selected.size > 0) {
+      ev.preventDefault();
+      removeMacs(Array.from(selected));
+    }
+  };
+  document.addEventListener("keydown", onKey);
+  modalCleanup = () => document.removeEventListener("keydown", onKey);
+}
+
+function openWol() {
+  const wrap = el("div");
+  wrap.appendChild(el("label", "lbl", t("wolPick")));
+  const sel = el("select", "inp");
+  const items = [];
+  const seen = {};
+  (state.rows || []).forEach(r => { if (r.MACAddress && r.MACAddress !== "N/A" && !seen[r.MACAddress]) { seen[r.MACAddress]=1; items.push({ mac:r.MACAddress, lbl:(r.Alias||r.Hostname||r.IPAddress) + " · " + r.MACAddress }); } });
+  Object.keys(state.inventory || {}).forEach(m => { if (!seen[m]) { seen[m]=1; items.push({ mac:m, lbl:(state.inventory[m].Alias||m) + " · " + m }); } });
+  items.forEach(it => { const o = el("option", "", it.lbl); o.value = it.mac; sel.appendChild(o); });
+  wrap.appendChild(sel);
+  wrap.appendChild(el("label", "lbl", t("wolMac")));
+  const fM = el("input", "inp mono"); fM.value = items[0] ? items[0].mac : ""; wrap.appendChild(fM);
+  sel.onchange = () => { fM.value = sel.value; };
+  wrap.appendChild(el("label", "lbl", t("wolBcast")));
+  const fB = el("input", "inp mono"); fB.placeholder = "255.255.255.255"; wrap.appendChild(fB);
+  const bSend = el("button", "ctrl-btn primary", t("wolSend"));
+  bSend.onclick = async () => {
+    try {
+      const r = await api("/api/wol", "POST", { mac:fM.value.trim(), bcast:fB.value.trim() });
+      toast(r.ok ? t("wolSent", fM.value.trim()) : t("wolBadMac"));
+    } catch { toast(t("wolBadMac")); }
+  };
+  showModal(t("dlgWol"), t("wolSub"), wrap, [bSend]);
+}
+
+function openWatch() {
+  const wrap = el("div");
+  wrap.appendChild(el("label", "lbl", t("watchInt")));
+  const seg = el("div", "seg");
+  let selMin = state.watchMin || 5;
+  [1, 5, 15, 30].forEach(m => {
+    const b = el("button", m === selMin ? "active" : "", String(m));
+    b.onclick = () => { selMin = m; seg.querySelectorAll("button").forEach(x=>x.classList.toggle("active", +x.textContent===m)); };
+    seg.appendChild(b);
+  });
+  wrap.appendChild(seg);
+  const lS = el("label", "tg"); lS.style.marginTop = "12px";
+  const cS = el("input"); cS.type = "checkbox"; cS.checked = state.watchSound !== false;
+  lS.appendChild(cS); lS.appendChild(el("span", "", t("watchSound")));
+  wrap.appendChild(lS);
+  if (state.watchOn) {
+    const rem = Math.max(0, Math.ceil((state.watchNext - Date.now()) / 1000));
+    const mm = String(Math.floor(rem/60)).padStart(2,"0"), ss = String(rem%60).padStart(2,"0");
+    const stInfo = el("div", "hint", t("watchActive", state.watchMin, mm + ":" + ss));
+    stInfo.style.color = "var(--acc2)";
+    wrap.appendChild(stInfo);
+  }
+  const bGo = el("button", "ctrl-btn " + (state.watchOn ? "danger" : "primary"), state.watchOn ? t("watchStop") : t("watchStart"));
+  bGo.onclick = () => {
+    if (state.watchOn) {
+      state.watchOn = false; clearInterval(watchTmr); watchTmr = null; closeModal();
+      if (!state.busy) updateDiffDetailText();
+    } else {
+      state.watchOn = true; state.watchMin = selMin; state.watchSound = cS.checked; state.watchNext = Date.now() + selMin * 60000;
+      watchTmr = setInterval(() => {
+        if (!state.watchOn || state.busy) return;
+        const rem = Math.ceil((state.watchNext - Date.now()) / 1000);
+        if (rem <= 0) { state.watchNext = Date.now() + state.watchMin * 60000; startOrStopScan(); }
+        else { const mm = String(Math.floor(rem/60)).padStart(2,"0"), ss = String(rem%60).padStart(2,"0"); document.getElementById("lblDet").textContent = t("watchActive", state.watchMin, mm + ":" + ss); }
+      }, 1000);
+      closeModal();
+      if (!state.busy) startOrStopScan();
+    }
+  };
+  showModal(t("dlgWatch"), t("watchSub"), wrap, [bGo]);
+}
+
+function parseCsvRows(text) {
+  const clean = text.replace(/^\uFEFF/, "");
+  const rows = []; let row = [], cell = "", inQ = false;
+  for (let i = 0; i < clean.length; i++) {
+    const ch = clean[i];
+    if (inQ) {
+      if (ch === '"' && clean[i+1] === '"') { cell += '"'; i++; }
+      else if (ch === '"') inQ = false;
+      else cell += ch;
+    } else {
+      if (ch === '"') inQ = true;
+      else if (ch === ',') { row.push(cell); cell = ""; }
+      else if (ch === '\r') { /* skip */ }
+      else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ""; }
+      else cell += ch;
+    }
+  }
+  if (cell.length || row.length) { row.push(cell); rows.push(row); }
+  if (rows.length < 2) return [];
+  const hdrs = rows[0].map(h => h.trim());
+  return rows.slice(1).filter(r => r.some(x => x.trim())).map(r => {
+    const o = {}; hdrs.forEach((h, idx) => { o[h] = (r[idx] || "").trim(); }); return o;
+  });
+}
+
+function parseSnapshotText(name, text) {
+  const map = {};
+  const isJson = /\.json$/i.test(name) || text.trim().startsWith("{") || text.trim().startsWith("[");
+  if (isJson) {
+    const obj = JSON.parse(text);
+    const arr = Array.isArray(obj) ? obj : (Array.isArray(obj.Hosts) ? obj.Hosts : []);
+    arr.forEach(r => {
+      if (!r || !r.IPAddress) return;
+      const ports = Array.isArray(r.OpenPorts) ? r.OpenPorts.join(",") : String(r.OpenPorts || "");
+      map[String(r.IPAddress)] = {
+        IP: String(r.IPAddress), Host: String(r.Hostname || ""), MAC: String(r.MACAddress || ""),
+        OS: String(r.OS || r.OSGuess || ""), Ports: ports, Risk: String(r.Risk || ""), Toner: String(r.Toner || r.TonerSummary || "")
+      };
+    });
+  } else {
+    parseCsvRows(text).forEach(r => {
+      if (!r.IPAddress) return;
+      map[r.IPAddress] = {
+        IP: r.IPAddress, Host: r.Hostname || "", MAC: r.MACAddress || "",
+        OS: r.OS || "", Ports: (r.OpenPorts || "").replace(/;/g, ","), Risk: r.Risk || "", Toner: r.Toner || ""
+      };
+    });
+  }
+  return map;
+}
+
+function openCompare() {
+  const wrap = el("div");
+  let mapA = null, mapB = null, useCurB = false;
+
+  const mkPicker = (lblKey, isB) => {
+    wrap.appendChild(el("label", "lbl", t(lblKey)));
+    const row = el("div", "row-in");
+    const inp = el("input", "inp mono"); inp.readOnly = true; inp.placeholder = "*.json / *.csv";
+    const fIn = document.createElement("input"); fIn.type = "file"; fIn.accept = ".json,.csv"; fIn.style.display = "none";
+    const bBr = el("button", "ctrl-btn", t("cmpBrowse")); bBr.onclick = () => fIn.click();
+    fIn.onchange = async () => {
+      const f = fIn.files && fIn.files[0]; if (!f) return;
+      try {
+        const txt = await f.text();
+        const mp = parseSnapshotText(f.name, txt);
+        if (isB) { mapB = mp; useCurB = false; } else { mapA = mp; }
+        inp.value = f.name + " (" + Object.keys(mp).length + ")";
+      } catch (e) { toast(e.message); }
+    };
+    row.appendChild(inp);
+    if (isB) {
+      const bCur = el("button", "ctrl-btn", t("cmpUseCurrent"));
+      bCur.disabled = !(state.rows && state.rows.length);
+      bCur.onclick = () => { useCurB = true; mapB = null; inp.value = "<CURRENT> (" + state.rows.length + ")"; };
+      if (state.rows && state.rows.length) { useCurB = true; inp.value = "<CURRENT> (" + state.rows.length + ")"; }
+      row.appendChild(bCur);
+    }
+    row.appendChild(bBr); row.appendChild(fIn);
+    wrap.appendChild(row);
+    return inp;
+  };
+
+  mkPicker("cmpFileA", false);
+  mkPicker("cmpFileB", true);
+
+  const bar = el("div", "row-in"); bar.style.marginTop = "12px"; bar.style.justifyContent = "space-between";
+  const lSum = el("div", "hint", ""); lSum.style.color = "var(--acc2)"; lSum.style.fontWeight = "600"; lSum.style.margin = "0";
+  const bRun = el("button", "ctrl-btn primary", t("cmpRun"));
+  bar.appendChild(lSum); bar.appendChild(bRun); wrap.appendChild(bar);
+
+  const term = el("div", "term", "");
+  wrap.appendChild(term);
+
+  bRun.onclick = () => {
+    let bData = mapB;
+    if (useCurB) {
+      bData = {};
+      (state.rows || []).forEach(r => {
+        bData[r.IPAddress] = {
+          IP: r.IPAddress, Host: r.Hostname || "", MAC: r.MACAddress || "",
+          OS: r.OS || "", Ports: (r.OpenPorts || []).join(","), Risk: r.Risk || "", Toner: r.Toner || ""
+        };
+      });
+    }
+    if (!mapA || !bData) { toast(t("cmpNeedBoth")); return; }
+    const allIps = Array.from(new Set([...Object.keys(mapA), ...Object.keys(bData)])).sort((a,b) => ipNum(a) - ipNum(b));
+    const added = [], removed = [], changed = []; let same = 0;
+    allIps.forEach(ip => {
+      const a = mapA[ip], b = bData[ip];
+      if (!a && b) added.push("  + " + ip.padEnd(16) + " " + b.Host + "  [" + b.MAC + "]  " + b.OS);
+      else if (a && !b) removed.push("  - " + ip.padEnd(16) + " " + a.Host + "  [" + a.MAC + "]  " + a.OS);
+      else {
+        const diffs = [];
+        if (a.MAC !== b.MAC) diffs.push("MAC: " + a.MAC + " -> " + b.MAC);
+        if (a.Host !== b.Host) diffs.push("Host: " + a.Host + " -> " + b.Host);
+        if (a.Ports !== b.Ports) diffs.push("Ports: [" + a.Ports + "] -> [" + b.Ports + "]");
+        if (a.Risk !== b.Risk) diffs.push("Risk: " + a.Risk + " -> " + b.Risk);
+        if (a.Toner !== b.Toner) diffs.push("Toner: " + a.Toner + " -> " + b.Toner);
+        if (diffs.length) changed.push("  ~ " + ip.padEnd(16) + " " + diffs.join(" | "));
+        else same++;
+      }
+    });
+    lSum.textContent = t("cmpSummary", added.length, removed.length, changed.length, same);
+    const out = [];
+    if (added.length) { out.push(t("cmpAddedHdr") + " (" + added.length + ")"); out.push(...added, ""); }
+    if (removed.length) { out.push(t("cmpRemovedHdr") + " (" + removed.length + ")"); out.push(...removed, ""); }
+    if (changed.length) { out.push(t("cmpChangedHdr") + " (" + changed.length + ")"); out.push(...changed, ""); }
+    term.textContent = out.length ? out.join("\n").trimEnd() : t("cmpNoDiff");
+  };
+
+  const bCopy = el("button", "ctrl-btn", t("diagCopy"));
+  bCopy.onclick = () => { if (term.textContent) copyText(term.textContent, t("dlgCompare")); };
+  showModal(t("dlgCompare"), t("cmpSub"), wrap, [bCopy], true);
+}
+
+async function openLog() {
+  const txt = state.stopped ? "" : await api("/api/log").catch(() => "");
+  const wrap = el("div");
+  const term = el("div", "term", txt || "-");
+  term.style.maxHeight = "420px";
+  wrap.appendChild(term);
+
+  const bClr = el("button", "ctrl-btn", t("btnClear"));
+  bClr.disabled = state.stopped;
+  bClr.onclick = async () => {
+    await api("/api/log/clear", "POST", {}).catch(()=>{});
+    term.textContent = "-";
+  };
+  const bSv = el("button", "ctrl-btn primary", t("btnSave"));
+  bSv.onclick = () => {
+    const content = term.textContent || "";
+    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const d = new Date();
+    const pad = n => String(n).padStart(2, "0");
+    const fn = "NetScan_Log_" + d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + "_" + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds()) + ".log";
+    const a = document.createElement("a"); a.href = url; a.download = fn;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  };
+  showModal(t("logTitle"), "", wrap, [bClr, bSv], true);
+}
+
+function openAbout() {
+  const wrap = el("div");
+  const top = el("div", "row-in"); top.style.justifyContent = "space-between"; top.style.flexWrap = "wrap";
+  const left = el("div");
+  const by = el("div", "", t("aboutBy")); by.style.fontWeight = "700"; by.style.fontSize = "14.5px";
+  const links = el("div", "hint"); links.style.marginTop = "6px";
+  const a1 = el("a", "", "erturk-dev.netlify.app"); a1.href = "https://erturk-dev.netlify.app/"; a1.target = "_blank"; a1.rel = "noopener"; a1.style.color = "var(--acc2)";
+  const a2 = el("a", "", "github.com/abdullah-erturk/Network-Inventory-Scanner"); a2.href = "https://github.com/abdullah-erturk/Network-Inventory-Scanner"; a2.target = "_blank"; a2.rel = "noopener"; a2.style.color = "var(--acc2)";
+  links.appendChild(a1); links.appendChild(document.createTextNode("  ·  ")); links.appendChild(a2);
+  left.appendChild(by); left.appendChild(links);
+
+  const bmc = document.createElement("a");
+  bmc.className = "bmc"; bmc.href = "https://buymeacoffee.com/abdullaherturk"; bmc.target = "_blank"; bmc.rel = "noopener"; bmc.title = "buymeacoffee.com/abdullaherturk";
+  bmc.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><path d="M5 10h11l-1.3 9.2A2 2 0 0 1 12.7 21H8.3a2 2 0 0 1-2-1.8L5 10z" fill="#0D0C22"/><path d="M16 11.5h1.5a2.5 2.5 0 0 1 0 5H15.4" stroke="#0D0C22" stroke-width="2" stroke-linecap="round"/><path d="M8.5 7.5c-.7-1 .7-2 0-3M12 7.5c-.7-1 .7-2 0-3" stroke="#0D0C22" stroke-width="1.8" stroke-linecap="round"/></svg>Buy me a coffee';
+
+  top.appendChild(left); top.appendChild(bmc); wrap.appendChild(top);
+  const cr = el("div", "hint", t("credits")); cr.style.whiteSpace = "pre-line"; cr.style.marginTop = "10px"; wrap.appendChild(cr);
+  const help = el("div", "term", t("helpText")); help.style.maxHeight = "300px"; help.style.fontFamily = '"Segoe UI",system-ui,sans-serif';
+  wrap.appendChild(help);
+  showModal(t("webTitle") + " " + BOOT.version, "", wrap, [], true);
+}
+
+async function clearHistory(all) {
+  try {
+    const d = await api("/api/history/clear", "POST", { all: !!all, target: document.getElementById("inpTarget").value.trim() });
+    if (d && d.ok) {
+      state.rows = d.rows || state.rows;
+      state.diff = d.diff || { hasPrev:false, added:[], removed:[] };
+      renderAll();
+      toast(t("msgHistCleared"));
+    }
+  } catch (e) { toast(e.message); }
+}
+
+async function startOrStopScan() {
+  if (state.busy) {
+    await api("/api/scan/stop", "POST", {});
+    document.getElementById("lblStat").textContent = t("stStopping");
+    return;
+  }
+  const target = document.getElementById("inpTarget").value.trim();
+  if (!target) { toast(t("errTarget")); return; }
+  const payload = {
+    target,
+    profile: getProf(),
+    doPorts: document.getElementById("tgPorts").checked,
+    doStealth: document.getElementById("tgStealth").checked,
+    doShares: document.getElementById("tgShares").checked
+  };
+  try {
+    const r = await api("/api/scan/start", "POST", payload);
+    if (!r.ok) { toast(r.error || t("errTarget")); return; }
+    state.busy = true; updateScanBtn();
+    document.getElementById("gfill").classList.remove("err");
+    document.getElementById("gfill").style.width = "2%";
+    document.getElementById("lblStat").textContent = t("stInit", r.total);
+    startPolling();
+  } catch (e) { toast(e.message); }
+}
+
+function startPolling() {
+  clearInterval(pollTmr);
+  pollTmr = setInterval(async () => {
+    try {
+      const s = await api("/api/status");
+      state.busy = s.busy;
+      updateScanBtn();
+      document.getElementById("gfill").style.width = Math.round(s.percent) + "%";
+      document.getElementById("lblTime").textContent = s.timeText || "";
+      if (s.busy) {
+        document.getElementById("lblStat").textContent = s.phase === "arp" ? t("stArp") : t("stScanning", s.target, s.scanned, s.total, s.alive);
+      } else {
+        clearInterval(pollTmr); pollTmr = null;
+        state.rows = s.rows || [];
+        state.diff = s.diff || {};
+        state.inventory = s.inventory || state.inventory;
+        if (s.result === "ok") {
+          document.getElementById("gfill").style.width = "100%";
+          document.getElementById("lblStat").textContent = state.rows.length ? t("stDone", state.rows.length, s.elapsed) : t("stDoneNone", s.elapsed);
+          updateDiffDetailText();
+          if (state.watchOn) {
+            state.watchNext = Date.now() + state.watchMin * 60000;
+            const df = state.diff || {};
+            const hasUnk = state.rows.some(r => r.IsUnknown);
+            const hasLow = state.rows.some(r => r.HasLowToner);
+            if ((df.hasPrev && ((df.added||[]).length || (df.removed||[]).length)) || hasUnk || hasLow) {
+              if (state.watchSound) playAlertBeep();
+              toast(t("diffTitle") + " / " + t("dlgWatch"));
+            }
+          }
+        } else if (s.result === "cancel") {
+          document.getElementById("lblStat").textContent = t("stCancelled", state.rows.length);
+        } else if (s.result === "error") {
+          document.getElementById("gfill").classList.add("err");
+          document.getElementById("lblStat").textContent = t("stFailed");
+          document.getElementById("lblDet").textContent = s.error || "";
+        }
+        renderAll();
+      }
+    } catch { clearInterval(pollTmr); pollTmr = null; }
+  }, 300);
+}
+
+async function exportFmt(fmt) {
+  if (!(state.rows && state.rows.length)) { toast(t("errNoResults")); return; }
+  try {
+    const res = await fetch("/api/export?format=" + fmt, { headers: { "X-NetScan-Token": BOOT.token } });
+    if (!res.ok) throw new Error("Export failed");
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "NetScan_Report." + fmt;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  } catch (e) { toast(e.message); }
+}
+
+// Wire events
+function initUi() {
+  const ls = document.getElementById("langSel");
+  Object.keys(I18N).sort((a,b) => (I18N[a].langName||a).localeCompare(I18N[b].langName||b)).forEach(c => {
+    const o = el("option", "", I18N[c].langName || c); o.value = c; if (c === curLang) o.selected = true;
+    ls.appendChild(o);
+  });
+  ls.onchange = e => applyLang(e.target.value, true);
+  document.getElementById("btnTheme").onclick = () => applyTheme(curTheme === "light" ? "dark" : "light", true);
+
+  const toggleMenu = (id) => {
+    document.querySelectorAll(".dd-menu").forEach(m => { if (m.id !== id) m.classList.remove("open"); });
+    document.getElementById(id).classList.toggle("open");
+  };
+  document.getElementById("btnLog").onclick = openLog;
+  document.getElementById("btnExp").onclick = e => { e.stopPropagation(); toggleMenu("mnuExp"); };
+  document.getElementById("btnTools").onclick = e => { e.stopPropagation(); toggleMenu("mnuTools"); };
+  document.getElementById("btnHist").onclick = e => { e.stopPropagation(); toggleMenu("mnuHist"); };
+  document.getElementById("btnAbout").onclick = openAbout;
+  document.addEventListener("click", () => document.querySelectorAll(".dd-menu").forEach(m => m.classList.remove("open")));
+
+  document.querySelectorAll("#mnuExp [data-exp]").forEach(b => b.onclick = () => exportFmt(b.getAttribute("data-exp")));
+  document.querySelectorAll("#mnuHist [data-hist]").forEach(b => b.onclick = () => clearHistory(b.getAttribute("data-hist") === "all"));
+  document.querySelectorAll("#mnuTools [data-tool]").forEach(b => b.onclick = async () => {
+    const k = b.getAttribute("data-tool");
+    if (k === "settings") openSettings();
+    else if (k === "inv") openInventoryMgr();
+    else if (k === "wol") openWol();
+    else if (k === "watch") openWatch();
+    else if (k === "compare") openCompare();
+    else if (k === "shutdown") {
+      if (state.stopped) return;
+      state.stopped = true; state.busy = false; state.watchOn = false;
+      clearInterval(pollTmr); pollTmr = null;
+      clearInterval(diagTmr); diagTmr = null;
+      clearInterval(deepTmr); deepTmr = null;
+      clearInterval(watchTmr); watchTmr = null;
+      clearInterval(hbTmr); hbTmr = null;
+      await api("/api/shutdown", "POST", {}).catch(()=>{});
+      updateScanBtn();
+      applyStoppedUi();
+      toast(t("webStopped"));
+    }
+  });
+
+  document.querySelectorAll("#segProf button").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#segProf button").forEach(x => x.classList.remove("active"));
+    b.classList.add("active"); updateProfHint();
+  });
+  document.getElementById("adpSel").onchange = () => {
+    const a = (state.adapters || [])[+document.getElementById("adpSel").value];
+    if (a) document.getElementById("inpTarget").value = a.CIDR;
+    updateTargetHint();
+  };
+  document.getElementById("btnRefAdp").onclick = async () => {
+    const d = await api("/api/init"); state.adapters = d.adapters || []; renderAdapters();
+  };
+  document.getElementById("btnScan").onclick = startOrStopScan;
+  document.getElementById("inpTarget").addEventListener("keydown", e => { if (e.key === "Enter") startOrStopScan(); });
+  document.getElementById("q").oninput = renderTable;
+  document.querySelectorAll("#pills .pill").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#pills .pill").forEach(x => x.classList.remove("active"));
+    b.classList.add("active"); curFilter = b.getAttribute("data-f"); renderTable();
+  });
+  document.querySelectorAll("#tbl thead th[data-col]").forEach(th => th.onclick = () => {
+    const col = th.getAttribute("data-col");
+    if (sortKey === col) sortAsc = !sortAsc; else { sortKey = col; sortAsc = true; }
+    renderTable();
+  });
+  document.getElementById("modalBg").addEventListener("click", e => { if (e.target.id === "modalBg") closeModal(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+  applyLang(curLang, false);
+  // Load initial state from backend
+  api("/api/init").then(d => {
+    state.busy = !!d.busy;
+    state.adapters = d.adapters || [];
+    state.rows = d.rows || [];
+    state.settings = d.settings || {};
+    state.inventory = d.inventory || {};
+    state.diff = d.diff || {};
+    renderAdapters();
+    if (d.target) {
+      document.getElementById("inpTarget").value = d.target;
+      updateTargetHint();
+    }
+    updateScanBtn();
+    if (state.busy) {
+      startPolling();
+    } else if (d.autoTarget) {
+      document.getElementById("inpTarget").value = d.autoTarget;
+      updateTargetHint();
+      startOrStopScan();
+    } else if (state.rows.length) {
+      document.getElementById("gfill").style.width = "100%";
+      document.getElementById("lblStat").textContent = t("stDone", state.rows.length, d.elapsed || "0");
+      if (d.elapsed) document.getElementById("lblTime").textContent = d.elapsed + " s";
+      updateDiffDetailText();
+    } else {
+      document.getElementById("lblStat").textContent = t("ready");
+    }
+    renderAll();
+  }).catch(e => {
+    const st = document.getElementById("lblStat");
+    st.textContent = e && e.message ? e.message : "Forbidden";
+    st.style.color = "var(--bad)";
+  });
+
+  // Heartbeat every 10s (and immediately on tab focus) so standalone --web server stays alive across background throttling
+  hbTmr = setInterval(() => { if (!state.stopped) api("/api/ping", "POST", {}).catch(()=>{}); }, 10000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && !state.stopped) api("/api/ping", "POST", {}).catch(()=>{}); });
+}
+initUi();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Preserve exact line endings for Batch/CMD scripts (protects NetScan.cmd SHA-256 integrity)
+*.cmd -text
+*.bat -text
+
+# Exclude generated single-file build from GitHub language statistics so C#, PowerShell & HTML show accurately
+NetScan.cmd linguist-generated=true
+
+# Source code & documentation line endings
+*.cs text eol=lf
+*.ps1 text eol=crlf
+*.html text eol=lf
+*.ini text eol=lf
+*.xml text eol=lf
+*.md text eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.ico binary
+*.exe binary
+*.msix binary
