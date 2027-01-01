@@ -11,11 +11,15 @@
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge)
 ![Tech](https://img.shields.io/badge/Tech-Batch_·_PowerShell_·_C%23-6366f1?style=for-the-badge)
 ![Languages](https://img.shields.io/badge/Languages-TR_·_EN-0284c7?style=for-the-badge)
-[![Release v3](https://img.shields.io/badge/Release-v3.0-16a34a?style=for-the-badge)](https://github.com/abdullah-erturk/Network-Inventory-Scanner/archive/refs/heads/main.zip)
+[![Release](https://img.shields.io/badge/Release-v3.0-16a34a?style=for-the-badge&logo=github)](https://github.com/abdullah-erturk/Network-Inventory-Scanner/releases)
 [![Changelog](https://img.shields.io/badge/Changelog-v3.0-475569?style=for-the-badge)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-eab308?style=for-the-badge)](LICENSE)
 
-<p><a href="CHANGELOG.md"><strong>📋 Sürüm Geçmişi / Changelog (CHANGELOG.md)</strong></a> &nbsp;·&nbsp; <a href="PRIVACY.md"><strong>🔒 Gizlilik Politikası / Privacy Policy (PRIVACY.md)</strong></a></p>
+<p>
+  <a href="https://github.com/abdullah-erturk/Network-Inventory-Scanner/releases"><strong>⬇️ İndir / Release</strong></a> &nbsp;·&nbsp;
+  <a href="CHANGELOG.md"><strong>📋 Sürüm Geçmişi / Changelog (CHANGELOG.md)</strong></a> &nbsp;·&nbsp;
+  <a href="PRIVACY.md"><strong>🔒 Gizlilik Politikası / Privacy Policy (PRIVACY.md)</strong></a>
+</p>
 
 <img src="images/tr_main.png" alt="NetScan v3 Ana Pencere" width="880">
 
