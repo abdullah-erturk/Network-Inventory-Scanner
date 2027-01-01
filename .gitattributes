@@ -2,8 +2,9 @@
 *.cmd -text
 *.bat -text
 
-# Exclude generated single-file build from GitHub language statistics so C#, PowerShell & HTML show accurately
+# Exclude generated single-file build & legacy archive from GitHub language statistics so C#, PowerShell & HTML show accurately
 NetScan.cmd linguist-generated=true
+old/** linguist-generated=true
 
 # Source code & documentation line endings
 *.cs text eol=lf
