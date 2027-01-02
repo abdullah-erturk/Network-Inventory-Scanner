@@ -16,7 +16,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-eab308?style=for-the-badge)](LICENSE)
 
 <p>
-  <a href="https://github.com/abdullah-erturk/Network-Inventory-Scanner/archive/refs/heads/main.zip"><strong>⬇️ İndir / Release</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/abdullah-erturk/Network-Inventory-Scanner/archive/refs/heads/main.zip"><strong>⬇️ İndir / Download</strong></a> &nbsp;·&nbsp;
   <a href="CHANGELOG.md"><strong>📋 Sürüm Geçmişi / Changelog (CHANGELOG.md)</strong></a> &nbsp;·&nbsp;
   <a href="PRIVACY.md"><strong>🔒 Gizlilik Politikası / Privacy Policy (PRIVACY.md)</strong></a>
 </p>
