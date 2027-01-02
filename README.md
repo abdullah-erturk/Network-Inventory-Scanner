@@ -10,7 +10,7 @@
 
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge)
 ![Tech](https://img.shields.io/badge/Tech-Batch_·_PowerShell_·_C%23-6366f1?style=for-the-badge)
-![Languages](https://img.shields.io/badge/Languages-TR_·_EN-0284c7?style=for-the-badge)
+![Languages](https://img.shields.io/badge/Languages-9_(EN_·_TR_·_DE_·_ES_·_FR_·_IT_·_NL_·_RU_·_UK)-0284c7?style=for-the-badge)
 [![Release](https://img.shields.io/badge/Release-v3.0-16a34a?style=for-the-badge&logo=github)](https://github.com/abdullah-erturk/Network-Inventory-Scanner/releases)
 [![Changelog](https://img.shields.io/badge/Changelog-v3.0-475569?style=for-the-badge)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-eab308?style=for-the-badge)](LICENSE)
@@ -34,7 +34,7 @@
 
 **NetScan**, Windows ortamında hiçbir kurulum, ek sürücü veya harici araç (`nmap`, `snmpwalk` vb.) gerektirmeden tek bir **`NetScan.cmd`** dosyasıyla çalışan modern bir **ağ envanteri, cihaz keşfi, güvenlik denetimi ve sistem yöneticisi** uygulamasıdır.
 
-Hibrit **Batch + PowerShell + bellek içi derlenen C# WinForms** mimarisiyle geliştirilmiştir. Modern buzlu cam **Karanlık / Aydınlık** arayüz tasarımını ve anlık **Türkçe / İngilizce** dil geçişini sunar.
+Hibrit **Batch + PowerShell + bellek içi derlenen C# WinForms** (`NetScan.cmd`) veya saf **C# .NET 4.8** (`NetScan.exe`) olarak çalışır. Modern buzlu cam **Karanlık / Aydınlık** arayüz tasarımını ve **9 dilde** anlık dil geçişini (**Türkçe, İngilizce, Almanca, İspanyolca, Fransızca, İtalyanca, Felemenkçe, Rusça, Ukraynaca**) sunar.
 
 **Kimler için tasarlandı?**
 - **Sistem Yöneticileri & BT Ekipleri:** Kurumsal ağdaki tüm bilgisayar, sunucu, yazıcı, NAS, switch, IP kamera ve yetkisiz cihazları saniyeler içinde envantere alma; MAC tabanlı kalıcı etiketleme ve periyodik izleme.
@@ -157,10 +157,10 @@ src\
 ├── web_ui.html               # Ortak yerel Web arayüzü ön yüzü (--web modu, lang + web_lang birleşik çoklu dil)
 ├── lang\
 │   ├── en.ini                # Uygulama İngilizce metinleri (temel dil)
-│   └── tr.ini                # Uygulama Türkçe metinleri
+│   └── tr, de, es, fr, it, nl, ru, uk .ini  # 8 ek uygulama dili (toplam 9 dil)
 ├── web_lang\
 │   ├── en.ini                # HTML web raporu İngilizce metinleri (temel dil)
-│   └── tr.ini                # HTML web raporu Türkçe metinleri
+│   └── tr, de, es, fr, it, nl, ru, uk .ini  # 8 ek web/rapor dili (toplam 9 dil)
 ├── build.ps1                 # Çok hedefli derleyici (NetScan.cmd, NetScan.exe, dist\NetScan.msix)
 └── drag-drop_build.ps1.bat   # Etkileşimli menülü çift tıkla derleyici (1: cmd, 2: exe+msix, 3: hepsi, 4: exe)
 ```
@@ -191,7 +191,7 @@ Yeni dil eklemek için `src\lang\en.ini` ve `src\web_lang\en.ini` dosyalarını 
 
 **NetScan** is a zero-install, single-file (**`NetScan.cmd`**) **network inventory, device discovery, security auditing, printer toner monitoring, and sysadmin toolkit** for Windows — requiring no external dependencies (`nmap`, `snmpwalk`, etc.).
 
-Built with a hybrid **Batch + PowerShell + in-memory compiled C# WinForms** architecture, it features a modern frosted **Dark / Light** UI design, live **English / Turkish** language switching, and built-in SHA-256 integrity verification.
+Built with a hybrid **Batch + PowerShell + in-memory compiled C# WinForms** (`NetScan.cmd`) or standalone pure **C# .NET 4.8** (`NetScan.exe`), it features a modern frosted **Dark / Light** UI design, live switching across **9 languages** (**English, Turkish, German, Spanish, French, Italian, Dutch, Russian, Ukrainian**), and built-in SHA-256 integrity verification.
 
 **Who is it built for?**
 - **System Administrators & IT Teams:** Inventory all PCs, servers, printers, NAS units, switches, IP cameras, and unauthorized devices across a LAN in seconds, with persistent MAC-based labeling and periodic Watch Mode.
@@ -314,10 +314,10 @@ src\
 ├── web_ui.html               # Shared Localhost Web UI SPA (--web mode, merged lang + web_lang i18n)
 ├── lang\
 │   ├── en.ini                # App English texts (base language)
-│   └── tr.ini                # App Turkish texts
+│   └── tr, de, es, fr, it, nl, ru, uk .ini  # 8 additional app languages (9 total)
 ├── web_lang\
 │   ├── en.ini                # HTML web report English texts (base language)
-│   └── tr.ini                # HTML web report Turkish texts
+│   └── tr, de, es, fr, it, nl, ru, uk .ini  # 8 additional web/report languages (9 total)
 ├── build.ps1                 # Multi-target builder (NetScan.cmd, NetScan.exe, dist\NetScan.msix)
 └── drag-drop_build.ps1.bat   # Interactive menu double-click builder (1: cmd, 2: exe+msix, 3: all, 4: exe)
 ```
