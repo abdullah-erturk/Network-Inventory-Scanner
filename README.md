@@ -2,7 +2,7 @@
 
 <a href="https://buymeacoffee.com/abdullaherturk" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
 
-# 🔍 NetScan v3 — Network Inventory Scanner
+# 🔍 NetScan v3 — Network Inventory Scanner 
 
 **Windows için Hızlı Paralel Ağ Envanteri, Güvenlik, Yazıcı Toner ve Sistem Yöneticisi Aracı**
 
