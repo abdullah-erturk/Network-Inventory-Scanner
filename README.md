@@ -347,6 +347,6 @@ To add another language, copy `src\lang\en.ini` and `src\web_lang\en.ini` to `<c
 
 Made with ❤️ by [Abdullah ERTÜRK](https://github.com/abdullah-erturk)
 
-[🌐 erturk-dev.netlify.app](https://erturk-dev.netlify.app) &nbsp;·&nbsp; [☕ Buy Me A Coffee](https://buymeacoffee.com/abdullaherturk)
+[🌐 erturk-dev.netlify.app](https://erturk-dev.netlify.app)
 
 </div>
